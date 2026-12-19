@@ -452,7 +452,7 @@ div.tocify {
 
 
 <h1 class="title toc-ignore">Quantification &amp; tissue correction</h1>
-<h4 class="date">Last updated: September 08, 2026</h4>
+<h4 class="date">Last updated: December 19, 2026</h4>
 
 </div>
 
@@ -607,16 +607,14 @@ reference signals Cr, Cho, and NAA, respectively:</p>
 is defined as the signal integral ratio of the metabolite of interest
 and water reference scaled by a number of global signal scaling
 factors:</p>
-<p><span class="math display">\[
-C_{\mathrm{Corr}} =
+<p><span class="math display">\[C_{\mathrm{Corr}} =
 \frac{I_{\mathrm{M}}}{I_{\mathrm{W}}}\cdot
 \frac{H_{\mathrm{W}}}{H_{\mathrm{M}}}\cdot
 \frac{\mathrm{MM}}{\kappa}\cdot
 C_{\mathrm{W}}\cdot
 W_{\mathrm{Vis}}\cdot
 \frac{\exp\left(-\frac{TE_{\mathrm{W}}}{T_{\mathrm{2W}}}\right)\left[1-\exp\left(-\frac{TR_{\mathrm{W}}}{T_{1\mathrm{W}}}\right)\right]}
-{\exp\left(-\frac{TE_{M}}{T_{2M}}\right)\left[1-\exp\left(-\frac{TR_{M}}{T_{1\mathrm{M}}}\right)\right]}
-\]</span></p>
+{\exp\left(-\frac{TE_{M}}{T_{2M}}\right)\left[1-\exp\left(-\frac{TR_{M}}{T_{1\mathrm{M}}}\right)\right]}\]</span></p>
 <p>where:</p>
 <table>
 <colgroup>
@@ -757,8 +755,7 @@ class="anchor-section" aria-label="Anchor link to header"></a></h2>
 GM, WM, and CSF, and if a water reference is available, a CSF-only
 correction is applied to the <code>ConcIU</code> measurement.</p>
 <p><code>MRS_struct.out.vox1.(metab).ConcIU_CSFcorr</code>:</p>
-<p><span class="math display">\[
-C_{\mathrm{CSFcorr}} =
+<p><span class="math display">\[C_{\mathrm{CSFcorr}} =
 \frac{I_{\mathrm{M}}}{I_{\mathrm{W}}}\cdot
 \frac{H_{\mathrm{W}}}{H_{\mathrm{M}}}\cdot
 \frac{\mathrm{MM}}{\kappa}\cdot
@@ -766,8 +763,7 @@ C_{\mathrm{W}}\cdot
 W_{\mathrm{Vis}}\cdot
 \frac{\exp\left(-\frac{TE_{\mathrm{W}}}{T_{\mathrm{2W}}}\right)\left[1-\exp\left(-\frac{TR_{\mathrm{W}}}{T_{1\mathrm{W}}}\right)\right]}
 {\exp\left(-\frac{TE_{\mathrm{M}}}{T_{2\mathrm{M}}}\right)\left[1-\exp\left(-\frac{TR_{\mathrm{M}}}{T_{1\mathrm{M}}}\right)\right]}\cdot
-\frac{1}{1-f_{\mathrm{CSF}}}
-\]</span></p>
+\frac{1}{1-f_{\mathrm{CSF}}}\]</span></p>
 <p>where <span class="math inline">\(C_{\mathrm{CSFcorr}}\)</span> is
 the estimated metabolite concentration in i.u. corrected for CSF and
 <span class="math inline">\(f_{\mathrm{CSF}}\)</span> is the voxel
@@ -791,15 +787,13 @@ concentrations in GM and WM.</p>
 href="#the-gasparovic-et-al.-method" class="anchor-section"
 aria-label="Anchor link to header"></a></h3>
 <p><code>MRS_struct.out.vox1.(metab).ConcIU_TissCorr</code>:</p>
-<p><span class="math display">\[
-C_{\mathrm{TissCorr}} =
+<p><span class="math display">\[C_{\mathrm{TissCorr}} =
 \frac{I_{\mathrm{M}}}{I_{\mathrm{W}}}\cdot
 \frac{H_{\mathrm{W}}}{H_{\mathrm{M}}}\cdot
 \frac{\mathrm{MM}}{\kappa}\cdot
 C_{\mathrm{W}}\cdot
 \frac{\sum_{i}^{\mathrm{GM,WM,CSF}}f_{i}\beta_{i}\exp\left(-\frac{TE_{\mathrm{W}}}{T_{\mathrm{2\mathrm{W}},i}}\right)\left[1-\exp\left(-\frac{TR_{\mathrm{W}}}{T_{1\mathrm{W},i}}\right)\right]}
-{(1-f_{\mathrm{CSF}})\exp\left(-\frac{TE_{\mathrm{M}}}{T_{2\mathrm{M}}}\right)\left[1-\exp\left(-\frac{TR_{\mathrm{M}}}{T_{1\mathrm{M}}}\right)\right]}
-\]</span></p>
+{(1-f_{\mathrm{CSF}})\exp\left(-\frac{TE_{\mathrm{M}}}{T_{2\mathrm{M}}}\right)\left[1-\exp\left(-\frac{TR_{\mathrm{M}}}{T_{1\mathrm{M}}}\right)\right]}\]</span></p>
 <p>where:</p>
 <table>
 <colgroup>
@@ -859,15 +853,13 @@ href="#ref-Lu2005">7</a></sup></span></td>
 href="#the-harris-et-al.-method" class="anchor-section"
 aria-label="Anchor link to header"></a></h3>
 <p><code>MRS_struct.out.vox1.(metab).ConcIU_AlphaTissCorr</code>:</p>
-<p><span class="math display">\[
-C_{\mathrm{AlphaTissCorr}} =
+<p><span class="math display">\[C_{\mathrm{AlphaTissCorr}} =
 \frac{I_{\mathrm{M}}}{I_{\mathrm{W}}}\cdot
 \frac{H_{\mathrm{W}}}{H_{\mathrm{M}}}\cdot
 \frac{\mathrm{MM}}{\kappa}\cdot
 \frac{\sum_{i}^{\mathrm{GM,WM,CSF}}f_{i}C_{\mathrm{W},i}\exp\left(-\frac{TE_{\mathrm{W}}}{T_{\mathrm{2W},i}}\right)\left[1-\exp\left(-\frac{TR_{\mathrm{W}}}{T_{1\mathrm{W},i}}\right)\right]}
 {\exp\left(-\frac{TE_{\mathrm{M}}}{T_{2M}}\right)\left[1-\exp\left(-\frac{TR_{\mathrm{M}}}{T_{1\mathrm{M}}}\right)\right]}\cdot
-\frac{1}{f_{\mathrm{GM}}+\alpha{f_{\mathrm{WM}}}}
-\]</span></p>
+\frac{1}{f_{\mathrm{GM}}+\alpha{f_{\mathrm{WM}}}}\]</span></p>
 <p>where:</p>
 <table>
 <colgroup>
@@ -910,15 +902,13 @@ for default values</td>
 <code>ConcIU_AlphaTissCorr</code> is further scaled by the average voxel
 GM and WM composition of all datasets in a group.</p>
 <p><code>MRS_struct.out.vox1.(metab).ConcIU_AlphaTissCorr_GrpNorm</code>:</p>
-<p><span class="math display">\[
-C_{\mathrm{AlphaTissCorrNorm}} =
+<p><span class="math display">\[C_{\mathrm{AlphaTissCorrNorm}} =
 \frac{I_{\mathrm{M}}}{I_{\mathrm{W}}}\cdot
 \frac{H_{\mathrm{W}}}{H_{\mathrm{M}}}\cdot
 \frac{\mathrm{MM}}{\kappa}\cdot
 \frac{\sum_{i}^{\mathrm{GM,WM,CSF}}f_{i}C_{\mathrm{W},i}\exp\left(-\frac{TE_{\mathrm{W}}}{T_{\mathrm{2W},i}}\right)\left[1-\exp\left(-\frac{TR_{\mathrm{W}}}{T_{1\mathrm{W},i}}\right)\right]}
 {\exp\left(-\frac{TE_{\mathrm{M}}}{T_{2\mathrm{M}}}\right)\left[1-\exp\left(-\frac{TR_{\mathrm{M}}}{T_{1\mathrm{M}}}\right)\right]}\cdot
-\frac{\mu_{\mathrm{GM}}+\alpha{\mu_{\mathrm{WM}}}}{(f_{\mathrm{GM}}+\alpha{f_{\mathrm{WM}}})(\mu_{\mathrm{GM}}+{\mu_{\mathrm{WM}}})}
-\]</span></p>
+\frac{\mu_{\mathrm{GM}}+\alpha{\mu_{\mathrm{WM}}}}{(f_{\mathrm{GM}}+\alpha{f_{\mathrm{WM}}})(\mu_{\mathrm{GM}}+{\mu_{\mathrm{WM}}})}\]</span></p>
 <p>where:</p>
 <table>
 <colgroup>

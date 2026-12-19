@@ -452,7 +452,7 @@ div.tocify {
 
 
 <h1 class="title toc-ignore">Data quality metrics</h1>
-<h4 class="date">Last updated: September 08, 2026</h4>
+<h4 class="date">Last updated: December 19, 2026</h4>
 
 </div>
 
@@ -581,10 +581,8 @@ The standard deviation of each detrended noise segment is then
 calculated. The smaller of the two standard deviations is then used as
 the estimate of noise, which is then multiplied by 2.</p>
 <p>Formulaically, this is defined as:</p>
-<p><span class="math display">\[
-\mathrm{SNR} =
-\frac{A_{\mathrm{metab}}}{2\cdot\mathrm{std}[S_{\mathrm{noise}}(f)]}
-\]</span></p>
+<p><span class="math display">\[\mathrm{SNR} =
+\frac{A_{\mathrm{metab}}}{2\cdot\mathrm{std}[S_{\mathrm{noise}}(f)]}\]</span></p>
 <p>where:</p>
 <table>
 <colgroup>
@@ -633,10 +631,8 @@ frequency <span class="math inline">\(\delta_{0}\)</span> at 4.68 ppm
 of offset differences does not fully characterize frequency offsets but
 is a useful heuristic.</p>
 <p>Formulaically, this is defined as:</p>
-<p><span class="math display">\[
-\overline{\Delta\delta_{0}} = \frac{1}{M}\sum{\widehat{\delta}_{0,m} -
-\delta_{0}}
-\]</span> where:</p>
+<p><span class="math display">\[\overline{\Delta\delta_{0}} =
+\frac{1}{M}\sum{\widehat{\delta}_{0,m} - \delta_{0}}\]</span> where:</p>
 <table>
 <colgroup>
 <col width="22%" />
@@ -675,10 +671,8 @@ estimate the error of the fit. This is defined as the standard deviation
 of the residuals of the signal model fit divided by the signal model
 amplitude and multiplied by 100 to give a percentage.</p>
 <p>For metabolite peak fits, this is:</p>
-<p><span class="math display">\[
-\epsilon_{\mathrm{metab}} =
-100\cdot\frac{\mathrm{std}[resid_{\mathrm{metab}}(f)]}{A_{\mathrm{metab}}}
-\]</span></p>
+<p><span class="math display">\[\epsilon_{\mathrm{metab}} =
+100\cdot\frac{\mathrm{std}[resid_{\mathrm{metab}}(f)]}{A_{\mathrm{metab}}}\]</span></p>
 <p>where:</p>
 <table>
 <colgroup>
@@ -705,20 +699,17 @@ class="math inline">\(A_{\mathrm{metab}}\)</span></td>
 </tbody>
 </table>
 <p>Similarly, for reference signal fits, this is:</p>
-<p><span class="math display">\[
-\epsilon_{\mathrm{ref}} =
-100\cdot\frac{\mathrm{std}[resid_{\mathrm{ref}}(f)]}{A_{\mathrm{ref}}}
-\]</span></p>
+<p><span class="math display">\[\epsilon_{\mathrm{ref}} =
+100\cdot\frac{\mathrm{std}[resid_{\mathrm{ref}}(f)]}{A_{\mathrm{ref}}}\]</span></p>
 <p>Since all metabolites are normalized to a reference signal (either
 tCr or unsuppressed water) and reported as such, the fit error that
 really should be considered (and reported) is the combined error of the
 metabolite and reference signal model fits, which add up in
 quadrature.</p>
 <p>Formulaically, this is defined as:</p>
-<p><span class="math display">\[
-\epsilon_{\mathrm{metab},\mathrm{ref}} =
-\sqrt{\epsilon_{\mathrm{metab}}^2 + \epsilon_{\mathrm{ref}}^2}
-\]</span></p>
+<p><span class="math display">\[\epsilon_{\mathrm{metab},\mathrm{ref}} =
+\sqrt{\epsilon_{\mathrm{metab}}^2 +
+\epsilon_{\mathrm{ref}}^2}\]</span></p>
 </div>
 <div id="image-quality-metrics" class="section level2 hasAnchor">
 <h2 class="hasAnchor">Image quality metrics<a
@@ -776,9 +767,8 @@ class="section level3 hasAnchor">
 <h3 class="hasAnchor">Coefficient of variation (CV) of GM, WM, and CSF<a
 href="#coefficient-of-variation-cv-of-gm-wm-and-csf"
 class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p><span class="math display">\[
-\mathrm{CV} = \frac{\mathrm{mad}(F)}{\mathrm{med}(F)}
-\]</span></p>
+<p><span class="math display">\[\mathrm{CV} =
+\frac{\mathrm{mad}(F)}{\mathrm{med}(F)}\]</span></p>
 <p>where <span class="math inline">\(F\)</span> can be GM, WM, or CSF,
 <span class="math inline">\(\mathrm{mad}\)</span> is the median absolute
 deviation, and <span class="math inline">\(\mathrm{med}\)</span> is the
@@ -790,21 +780,17 @@ class="section level3 hasAnchor">
 <h3 class="hasAnchor">Coefficient of joint variation (CJV)<a
 href="#coefficient-of-joint-variation-cjv" class="anchor-section"
 aria-label="Anchor link to header"></a></h3>
-<p><span class="math display">\[
-\mathrm{CJV} = \frac{\mathrm{mad}(WM) +
-\mathrm{mad}(GM)}{|\mathrm{med}(WM) + \mathrm{med}(GM)|}
-\]</span></p>
+<p><span class="math display">\[\mathrm{CJV} = \frac{\mathrm{mad}(WM) +
+\mathrm{mad}(GM)}{|\mathrm{med}(WM) + \mathrm{med}(GM)|}\]</span></p>
 <p><br></p>
 </div>
 <div id="contrast-to-noise-ratio-cnr" class="section level3 hasAnchor">
 <h3 class="hasAnchor">Contrast-to-noise ratio (CNR)<a
 href="#contrast-to-noise-ratio-cnr" class="anchor-section"
 aria-label="Anchor link to header"></a></h3>
-<p><span class="math display">\[
-\mathrm{CNR} = \frac{|\mathrm{med}(GM) -
+<p><span class="math display">\[\mathrm{CNR} = \frac{|\mathrm{med}(GM) -
 \mathrm{med}(WM)|}{\sqrt{\sigma_{\mathrm{GM}}^{2} +
-\sigma_{\mathrm{WM}}^{2} + \sigma_{\mathrm{BG}}^{2}}}
-\]</span></p>
+\sigma_{\mathrm{WM}}^{2} + \sigma_{\mathrm{BG}}^{2}}}\]</span></p>
 <p>where <span class="math inline">\(\sigma\)</span> is the standard
 deviation of the respective tissue class or background.</p>
 <p><br></p>
@@ -813,17 +799,14 @@ deviation of the respective tissue class or background.</p>
 <h3 class="hasAnchor">SNR of GM, WM, CSF, and total<a
 href="#snr-of-gm-wm-csf-and-total" class="anchor-section"
 aria-label="Anchor link to header"></a></h3>
-<p><span class="math display">\[
-\mathrm{SNR} = \frac{\mathrm{med}(F)}{\sigma_{F}\sqrt{\frac{n}{n-1}}}
-\]</span></p>
+<p><span class="math display">\[\mathrm{SNR} =
+\frac{\mathrm{med}(F)}{\sigma_{F}\sqrt{\frac{n}{n-1}}}\]</span></p>
 <p>An alternative SNR measure based on Dietrich et al. (2007)<span
 class="citation"><sup><a href="#ref-Dietrich2007">5</a></sup></span> is
 also computed using the background mask that is generated during tissue
 segmentation:</p>
-<p><span class="math display">\[
-\mathrm{SNR_{D}} =
-\frac{\mathrm{med}(F)}{\sqrt{\frac{2}{4-\pi}}\mathrm{mad}(BG)}
-\]</span></p>
+<p><span class="math display">\[\mathrm{SNR_{D}} =
+\frac{\mathrm{med}(F)}{\sqrt{\frac{2}{4-\pi}}\mathrm{mad}(BG)}\]</span></p>
 <p>For both SNR measures, <span class="math inline">\(F\)</span> can be
 GM, WM, or CSF. Total SNR is the mean of all SNR measures.</p>
 <p><br></p>
@@ -835,16 +818,13 @@ aria-label="Anchor link to header"></a></h3>
 <p>Uses the Shannon entropy of voxel intensities as an indication of
 ghosting and blurring induced by head motion. Lower values are
 better.</p>
-<p><span class="math display">\[
-E =
--\sum_{j=1}^{N}{\frac{x_j}{x_{\mathrm{max}}}\ln\left(\frac{x_j}{x_{\mathrm{max}}}\right)}
-\]</span></p>
+<p><span class="math display">\[E =
+-\sum_{j=1}^{N}{\frac{x_j}{x_{\mathrm{max}}}\ln\left(\frac{x_j}{x_{\mathrm{max}}}\right)}\]</span></p>
 <p>with <span class="math inline">\(x_{max} =
 \sqrt{\sum_{j=1}^{N}x_{j}^{2}}\)</span>.</p>
 <p>The EFC is then:</p>
-<p><span class="math display">\[
-\mathrm{EFC} = \left(\frac{N}{\sqrt{N}}\log{\sqrt{N}}^{-1}\right)E
-\]</span></p>
+<p><span class="math display">\[\mathrm{EFC} =
+\left(\frac{N}{\sqrt{N}}\log{\sqrt{N}}^{-1}\right)E\]</span></p>
 <p>where:</p>
 <table>
 <thead>
@@ -873,9 +853,8 @@ href="#foreground-to-background-energy-ratio-fber"
 class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The average energy of image voxel intensities within the head
 relative to outside the head. Higher values are better.</p>
-<p><span class="math display">\[
-\mathrm{FBER} = \frac{\mathrm{E}[|F|^{2}]}{\mathrm{E}[|B|^{2}]}
-\]</span></p>
+<p><span class="math display">\[\mathrm{FBER} =
+\frac{\mathrm{E}[|F|^{2}]}{\mathrm{E}[|B|^{2}]}\]</span></p>
 <p>where:</p>
 <table>
 <thead>
@@ -905,9 +884,8 @@ class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The median image voxel intensity within the WM mask over the 99.95th
 percentile of the full structural image signal distribution. Values
 closer to 1 are better.</p>
-<p><span class="math display">\[
-\mathrm{WM2MAX} = \frac{\mathrm{med}(WM)}{\mathrm{P}_{99.95}(X)}
-\]</span></p>
+<p><span class="math display">\[\mathrm{WM2MAX} =
+\frac{\mathrm{med}(WM)}{\mathrm{P}_{99.95}(X)}\]</span></p>
 <p><br></p>
 </div>
 <div id="references" class="section level3 unnumbered hasAnchor">

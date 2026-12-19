@@ -452,7 +452,7 @@ div.tocify {
 
 
 <h1 class="title toc-ignore">Signal modeling</h1>
-<h4 class="date">Last updated: September 08, 2026</h4>
+<h4 class="date">Last updated: December 19, 2026</h4>
 
 </div>
 
@@ -581,13 +581,11 @@ MATLAB documentation</a>.</p>
 aria-label="Anchor link to header"></a></h2>
 <p>GABA and Glx are fitted using a three-Gaussian model with a linear
 slope and non-linear baseline:</p>
-<p><span class="math display">\[
-S(f) =
+<p><span class="math display">\[S(f) =
 \sum_{i=1}^{3}\left\{A_i\exp[\sigma_i(f-f_i)^2]\right\}+
 m(f-f_1)+
 b_1\sin(\pi{f}/1.31/4)+
-b_2\cos(\pi{f}/1.31/4)
-\]</span></p>
+b_2\cos(\pi{f}/1.31/4)\]</span></p>
 <p>where:</p>
 <table>
 <thead>
@@ -642,12 +640,10 @@ appears. The purpose is to down-weight the influence of this artifact
 class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>GSH that is edited at a TE &lt; 100 ms is fitted with a five-Gaussian
 model with a linear + quadratic baseline:</p>
-<p><span class="math display">\[
-S(f) =
+<p><span class="math display">\[S(f) =
 \sum_{i=1}^{5}\left\{A_i\exp[\sigma_i(f-f_i)^2]\right\}+
 m_1(f-f_1)+
-m_2(f-f_1)^2+b
-\]</span></p>
+m_2(f-f_1)^2+b\]</span></p>
 <p>where:</p>
 <table>
 <thead>
@@ -678,12 +674,10 @@ m_2(f-f_1)^2+b
 class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>GSH that is edited at a TE &gt;= 100 ms is fitted with a six-Gaussian
 model with a linear + quadratic baseline:</p>
-<p><span class="math display">\[
-S(f) =
+<p><span class="math display">\[S(f) =
 \sum_{i=1}^{6}\left\{A_i\exp[\sigma_i(f-f_i)^2]\right\}+
 m_1(f-f_1)+
-m_2(f-f_1)^2+b
-\]</span></p>
+m_2(f-f_1)^2+b\]</span></p>
 <p><img class="img-75" src="images/signal-modeling/GSH-120.png" alt="Illustration of the GSH model at TE = 120 ms"></p>
 </div>
 <div id="lac" class="section level2 hasAnchor">
@@ -695,12 +689,10 @@ optimization of the edited Lac peak is ongoing.</p>
 </div>
 <p>Lac is fitted with a four-Gaussian model with a linear + quadratic
 baseline:</p>
-<p><span class="math display">\[
-S(f) =
+<p><span class="math display">\[S(f) =
 \sum_{i=1}^{4}\left\{A_i\exp[\sigma_i(f-f_i)^2]\right\}+
 m_1(f-f_1)+
-m_2(f-f_1)^2+b
-\]</span></p>
+m_2(f-f_1)^2+b\]</span></p>
 <p><img class="img-75" src="images/signal-modeling/Lac.png" alt="Illustration of the Lac model"></p>
 </div>
 <div id="etoh" class="section level2 hasAnchor">
@@ -708,11 +700,9 @@ m_2(f-f_1)^2+b
 aria-label="Anchor link to header"></a></h2>
 <p>EtOH is fitted with a two-Lorentzian model with a linear
 baseline:</p>
-<p><span class="math display">\[
-S(f) =
+<p><span class="math display">\[S(f) =
 \sum_{i=1}^{2}\left[\frac{A_{i}}{1+\left(\frac{f-f_{i}}{\gamma_{i}/2}\right)^2}\right]+
-m(f-f_1)+b
-\]</span></p>
+m(f-f_1)+b\]</span></p>
 <p>where:</p>
 <table>
 <thead>
@@ -749,21 +739,16 @@ fitting.</p>
 aria-label="Anchor link to header"></a></h2>
 <p>Cho and Cr in the edit-OFF spectrum are fitted with a two-Lorentzian
 model with a linear baseline:</p>
-<p><span class="math display">\[
-Absorption(f) =
+<p><span class="math display">\[Absorption(f) =
 \frac{A}{2\pi}\frac{\gamma}{(f-f_0)^2+\gamma^2}+
-\frac{Ah}{2\pi}\frac{\gamma}{(f-f_0-0.18)^2+\gamma^2}
-\]</span> <span class="math display">\[
-Dispersion(f) =
+\frac{Ah}{2\pi}\frac{\gamma}{(f-f_0-0.18)^2+\gamma^2}\]</span> <span
+class="math display">\[Dispersion(f) =
 \frac{A}{2\pi}\frac{f-f_0}{(f-f_0)^2+\gamma^2}+
-\frac{Ah}{2\pi}\frac{f-f_0-0.18}{(f-f_0-0.18)^2+\gamma^2}
-\]</span></p>
-<p><span class="math display">\[
-S(f) =
+\frac{Ah}{2\pi}\frac{f-f_0-0.18}{(f-f_0-0.18)^2+\gamma^2}\]</span></p>
+<p><span class="math display">\[S(f) =
 \cos(\phi)Absorption(f)+
 \sin(\phi)Dispersion(f)+
-m(f-f_0)+b
-\]</span></p>
+m(f-f_0)+b\]</span></p>
 <p>where:</p>
 <table>
 <thead>
@@ -802,32 +787,25 @@ m(f-f_0)+b
 aria-label="Anchor link to header"></a></h2>
 <p>NAA in the edit-OFF spectrum is fitted with a Lorentzian model with a
 linear baseline:</p>
-<p><span class="math display">\[
-Absorption(f) =
-\frac{A}{2\pi}\frac{\gamma}{(f-f_0)^2+\gamma^2}
-\]</span> <span class="math display">\[
-Dispersion(f) =
-\frac{A}{2\pi}\frac{(f-f_0)}{(f-f_0)^2+\gamma^2}
-\]</span></p>
-<p><span class="math display">\[
-S(f) =
+<p><span class="math display">\[Absorption(f) =
+\frac{A}{2\pi}\frac{\gamma}{(f-f_0)^2+\gamma^2}\]</span> <span
+class="math display">\[Dispersion(f) =
+\frac{A}{2\pi}\frac{(f-f_0)}{(f-f_0)^2+\gamma^2}\]</span></p>
+<p><span class="math display">\[S(f) =
 \cos(\phi)Absorption(f)+
 \sin(\phi)Dispersion(f)+
-m(f-f_0)+b
-\]</span></p>
+m(f-f_0)+b\]</span></p>
 </div>
 <div id="water" class="section level2 hasAnchor">
 <h2 class="hasAnchor">Water<a href="#water" class="anchor-section"
 aria-label="Anchor link to header"></a></h2>
 <p>The unsurpressed water signal is fitted with a Lorentzian-Gaussian
 model with a linear baseline:</p>
-<p><span class="math display">\[
-S(f) =
+<p><span class="math display">\[S(f) =
 \frac{\cos(\phi)A+\sin(\phi)A\gamma(f-f_0)}
 {\gamma^2(f-f_0)^2+1}
 \exp[\sigma(f-f_0)^2]+
-m(f-f_0)+b
-\]</span></p>
+m(f-f_0)+b\]</span></p>
 <p><img class="img-75" src="images/signal-modeling/water.png" alt="Illustration of the water model"></p>
 <p><br></p>
 <div id="references" class="section level3 unnumbered hasAnchor">
